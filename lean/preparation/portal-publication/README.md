@@ -22,3 +22,20 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     For a positive integer $k$, let $\Omega(k)$ be the number of prime factors of $k$ counted with multiplicity, with $\Omega(1)=0$.
+
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Page eight, Conjecture One dot Two, the strict lower bound for modulus twenty from the threshold of sixty-one.
+
+Zhi-Wei Sun proposed this case in a conjecture motivated by computations.
+
+Previous manuscript commit: `7887530648e9de9b0942df04da600a2b86c45fee`
+
+## 中文题面
+
+是否对每个实数 $x\ge 61$ 都有
+$$
+\#\bigl\{k\in\mathbb{Z}_{>0} : k\le x,\ 20\mid\bigl(k-\Omega(k)\bigr)\bigr\}>\frac{x}{20}\,?
+$$
