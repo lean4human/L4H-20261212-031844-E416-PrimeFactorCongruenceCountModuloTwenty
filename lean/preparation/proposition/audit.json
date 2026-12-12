@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis admits sixty-one and every larger real cutoff, including cutoffs between consecutive integers.",
+      "clause": "real-cutoff",
+      "conclusion": "For each cutoff satisfying the hypothesis the proposition requires the strict lower bound on the qualifying count.",
+      "definitions": "The cutoff bounds the positive integers being counted and determines the real benchmark.",
+      "dependencies": "This clause uses Mathlib real numbers, their order and the real numeral sixty-one.",
+      "hypotheses": "The source assigns sixty-one as the threshold for modulus twenty. Lean uses the same inclusive real inequality.",
+      "nonvacuity": "The real number sixty-one itself satisfies the hypothesis, so the universal implication has admissible inputs.",
+      "quantifiers": "The proposition universally quantifies over all real cutoffs from sixty-one onward.",
+      "scope_and_credit": "Sun explicitly includes modulus twenty in Conjecture One dot Two and supplies the threshold in its final line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has no prime factors and therefore has total zero. The interval starts at one and so excludes zero.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The total number of prime factors is cast to the integers before subtracting it from the candidate.",
+      "definitions": "Mathlib cardFactors counts prime factors with multiplicity, agreeing with the uppercase Omega in the abstract of the source.",
+      "dependencies": "The correspondence uses Mathlib ArithmeticFunction.cardFactors and the natural number to integer coercion.",
+      "hypotheses": "Every candidate comes from a natural interval starting at one, placing it within the positive integer domain of the definition.",
+      "nonvacuity": "The integer twenty-four is in the range at every admissible cutoff and has four factors counted with repetition.",
+      "quantifiers": "The definition is applied to each positive integer considered for membership in the counted set.",
+      "scope_and_credit": "The input adopts the multiplicity convention defined by Sun on page one and used in his modulo twenty conjecture on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer cutoff the endpoint is considered. Between consecutive integers, the range ends at the lower integer. At one the difference is one.",
+      "clause": "counted-positive-integers",
+      "conclusion": "The filter retains exactly the candidates whose integer difference from their prime-factor total is a multiple of twenty.",
+      "definitions": "The closed natural interval represents the positive integers at most the real cutoff. Integer divisibility expresses congruence to the total prime-factor count.",
+      "dependencies": "The construction uses Mathlib natural floor, finite closed intervals, finite set filtering and integer divisibility.",
+      "hypotheses": "The cutoff is at least sixty-one, so its natural floor is the ordinary nonnegative integer floor. The divisor is fixed at twenty.",
+      "nonvacuity": "Twenty-four has four prime factors counted with multiplicity. Its difference is twenty and it passes the filter at the threshold.",
+      "quantifiers": "For each admissible real cutoff the filter considers all natural numbers in the closed interval starting at one and ending at the natural floor.",
+      "scope_and_credit": "The counted set follows the positive integer convention of Sun and specializes the divisibility condition of page eight to modulus twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count stays fixed within each unit interval while the benchmark varies with the actual real cutoff. Equality fails the strict comparison.",
+      "clause": "strict-real-bound",
+      "conclusion": "The Lean inequality places the real benchmark on the left of less-than, expressing that the count strictly exceeds it.",
+      "definitions": "The cardinality of the filtered finite set is converted to a real number, and the benchmark divides the real cutoff by twenty.",
+      "dependencies": "This comparison uses finite set cardinality, the coercion from natural to real numbers and real division by twenty.",
+      "hypotheses": "The threshold and the congruence filter are the only conditions needed to state this comparison.",
+      "nonvacuity": "At the included cutoff sixty-one the benchmark is the real number three and one twentieth, so the bound imposes a genuine condition on the count.",
+      "quantifiers": "The inequality is required at every real cutoff satisfying the stated threshold.",
+      "scope_and_credit": "The direction is the strict lower bound assigned to modulus twenty by Sun in Conjecture One dot Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd90c3c7d9f27f46257221f4b441f5852fbe87d3d81f5552bf978660f886f06b",
+  "repository": "lean4human/L4H-20261212-031844-E416-PrimeFactorCongruenceCountModuloTwenty",
+  "reviewer_operation": "site-review-4KEDIE6CQc3qrMtc1EiRNJMznRzk0Zv_KUDX-VAUgX8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract on page one supplies the total prime-factor count with multiplicity. Page eight lists modulus twenty under the strict lower-bound branch of Conjecture One dot Two and gives the threshold sixty-one. The frozen text and Lean together preserve all real cutoffs at or above that endpoint, the positive integer range, the integer divisibility test, and the strict comparison of the count with one twentieth of the actual cutoff. The same page discusses parity and other moduli with their own mathematical claims.",
+  "source_digest": "be76f77a61c572bf0a138bdf969d79cbf45653e601562aadfc0dfc1d106e987a",
+  "target_id": "proposition"
+}

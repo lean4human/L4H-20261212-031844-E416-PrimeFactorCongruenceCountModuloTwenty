@@ -24,6 +24,30 @@
           "value": "这项猜想问的是，从给定阈值起，在每个实数截点上，与自身素因子总数模二十同余的正整数计数是否都严格超过均匀分布基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes the cutoff sixty-one. Fractional cutoffs retain the same set as their floors while changing the benchmark. The integer one has factor count zero.",
+        "correspondence": {
+          "conclusion": "The number of candidates congruent to their total prime-factor count modulo twenty must strictly exceed one twentieth of the original cutoff.",
+          "correspondence": "The natural floor is used to construct the finite set. The comparison uses the original real cutoff and the real cast of the filtered cardinality.",
+          "definitions": "The abstract counts all prime factors with multiplicity. Lean uses cardFactors, and the case of one is the empty prime factorization.",
+          "hypotheses": "The quantified variable is a real cutoff. The lower bound of sixty-one is inclusive and the candidates are positive integers at most the cutoff.",
+          "reviewer": "site-review-4KEDIE6CQc3qrMtc1EiRNJMznRzk0Zv_KUDX-VAUgX8",
+          "scope": "The target represents the explicitly stated modulus twenty case of Sun’s Conjecture One dot Two, with its own threshold and strict direction.",
+          "source_statement": "Page eight of Sun’s thirteenth arXiv version explicitly asks for a strict lower bound for modulus twenty at every cutoff of at least sixty-one."
+        },
+        "dependencies": "The target imports Mathlib for real arithmetic, natural floor, the finite interval and filter, integer divisibility, and the prime-factor counting function.",
+        "domains": "The cutoff and the final comparison use real numbers. Candidates and the factor count start in the natural numbers. Subtraction and divisibility use the integers.",
+        "evidence": {
+          "audit_sha256": "b021bce908f8fe213c23387dcf025c9ea94521b11fb7cf8760dff68147ca0f54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd90c3c7d9f27f46257221f4b441f5852fbe87d3d81f5552bf978660f886f06b"
+        },
+        "nonvacuity": "The threshold is attained at sixty-one, and the candidate twenty-four passes the modulus twenty test because its factor count with multiplicity is four.",
+        "preparer": "site-publication-7887530648e9de9b0942df04da600a2b86c45fee",
+        "reviewer": "site-review-4KEDIE6CQc3qrMtc1EiRNJMznRzk0Zv_KUDX-VAUgX8",
+        "source_sha256": "be76f77a61c572bf0a138bdf969d79cbf45653e601562aadfc0dfc1d106e987a",
+        "target_digest": "d450a5d796f52612bd03105fbb081a4c5d80593574e53b16613d20adaf6d6902"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "7887530648e9de9b0942df04da600a2b86c45fee",
         "sha256": "be76f77a61c572bf0a138bdf969d79cbf45653e601562aadfc0dfc1d106e987a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d450a5d796f52612bd03105fbb081a4c5d80593574e53b16613d20adaf6d6902"
     }
   }
