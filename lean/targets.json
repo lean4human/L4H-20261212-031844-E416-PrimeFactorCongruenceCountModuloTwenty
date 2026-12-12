@@ -31,11 +31,11 @@
         "locator": "Page eight, Conjecture One dot Two, the strict lower bound for modulus twenty from the threshold of sixty-one.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed this case in a conjecture motivated by computations.",
-        "revision": "7887530648e9de9b0942df04da600a2b86c45fee",
-        "sha256": "be76f77a61c572bf0a138bdf969d79cbf45653e601562aadfc0dfc1d106e987a"
+        "revision": "ffb7fb5d7dcca681a0e9e0d2c90578101c62d638",
+        "sha256": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975"
       },
       "state": "preparing",
-      "target_digest": "d450a5d796f52612bd03105fbb081a4c5d80593574e53b16613d20adaf6d6902"
+      "target_digest": "266efd5b29c40bc7d9558a7078df80fdacb42bf164c2bbba558f6b2859f12351"
     }
   }
 }
