@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold value is included by the weak inequality, and fractional cutoffs above it are also in the domain.",
+      "clause": "real-cutoff",
+      "conclusion": "Every cutoff that meets the threshold must satisfy the same strict lower bound for the congruence count.",
+      "definitions": "The cutoff is a real value. Its natural floor occurs separately when forming the set of positive integers.",
+      "dependencies": "This clause uses the ordinary real-number order and the numeral coercion from Mathlib.",
+      "hypotheses": "The condition at least sixty-one is the antecedent of the implication, with sixty-one interpreted as a real number.",
+      "nonvacuity": "Taking the real cutoff to be sixty-one satisfies the antecedent of the universally quantified proposition.",
+      "quantifiers": "Sun’s phrase for all cutoffs is represented by a universal quantifier over the real numbers.",
+      "scope_and_credit": "Sun gives the modulus-twenty threshold explicitly on page eight of Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime factorization of one has no factors, so its total is zero. A repeated prime contributes once per occurrence.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The factor count is used in the divisibility predicate that determines whether the integer contributes to the cardinality.",
+      "definitions": "ArithmeticFunction.cardFactors counts prime factors with multiplicity. Its value is cast from the natural numbers for use in the integer difference.",
+      "dependencies": "This clause uses the multiplicity-counting arithmetic function from Mathlib and its natural-number input.",
+      "hypotheses": "The ambient natural interval starts at one, so each input to the factor count is a positive integer as in the manuscript.",
+      "nonvacuity": "The ambient interval at the stated cutoff includes one and prime powers, so the definition has inputs at those natural boundaries.",
+      "quantifiers": "The factor-count convention is applied to every positive integer tested for membership at each admissible cutoff.",
+      "scope_and_credit": "The abstract on page one defines Sun’s uppercase Omega by multiplicity, and his conjecture on page eight uses that notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is tested and fails the divisibility predicate. An integral upper endpoint is tested, and a fractional upper endpoint admits exactly the integers up to its floor.",
+      "clause": "counted-positive-integers",
+      "conclusion": "A positive integer contributes one element to the filtered set exactly when it is at most the cutoff and satisfies Sun’s congruence condition.",
+      "definitions": "A natural number in this interval is a positive integer at or below the real cutoff. Filtering gives precisely the finite set used in Sun’s count.",
+      "dependencies": "The clause uses Mathlib’s finite closed interval, natural floor, filtering, integer casts and integer divisibility.",
+      "hypotheses": "The divisibility test is applied after casting the integer being counted and its prime-factor total to the integers. The divisor is twenty.",
+      "nonvacuity": "The candidate interval contains sixty-one positive integers at the first admissible cutoff, each of which can be tested by the predicate.",
+      "quantifiers": "For each admissible real cutoff, the filter tests every natural number in the closed interval from one to its floor.",
+      "scope_and_credit": "Sun’s modulus-twenty clause counts precisely this class of positive integers. The explicit natural binder makes the domain of the factor count and filter agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The benchmark keeps the fractional part of each real cutoff. Equality of the count with the benchmark fails the strict inequality.",
+      "clause": "strict-real-bound",
+      "conclusion": "The real cutoff divided by twenty is strictly less than the cardinality, which is the greater-than inequality printed by Sun.",
+      "definitions": "The finite-set cardinality is computed as a natural number and then viewed as a real number for the strict comparison.",
+      "dependencies": "The comparison uses Mathlib’s finite-set cardinality, its real cast and ordinary real division and strict order.",
+      "hypotheses": "The bound uses the same real cutoff that delimits the set of positive integers and divides it by the fixed modulus twenty.",
+      "nonvacuity": "At the threshold sixty-one the bound asks for a count strictly greater than three and one twentieth, a genuine constraint on the filter.",
+      "quantifiers": "The comparison is required at every real cutoff satisfying the stated threshold, including cutoffs between consecutive integers.",
+      "scope_and_credit": "The strict lower-bound direction is Sun’s explicit modulus-twenty case on page eight and retains that conjecture’s polarity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27e8a371cd4ecbc52b988a5a10de873719a600962e16754ffb9091a346f7bdb3",
+  "repository": "lean4human/L4H-20261212-031844-E416-PrimeFactorCongruenceCountModuloTwenty",
+  "reviewer_operation": "site-review-acoBWDQpQT8VSuIp_wWwRvNA_i5NFveG4jVsJkaOFQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page eight lists modulus twenty in the strict lower-bound part of Conjecture One dot Two and assigns it threshold sixty-one. The frozen bilingual question and its shared definition preserve the positive-integer count, the multiplicity convention from page one, the real cutoff with its inclusive threshold, the integer divisibility test and the strict comparison with the original cutoff divided by twenty. The new natural-number binder gives an explicit type to the counted integer. Other clauses of Conjecture One dot Two and the surrounding questions have their own source coordinates.",
+  "source_digest": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975",
+  "target_id": "proposition"
+}

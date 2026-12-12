@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every real number $x\\ge 61$ satisfy",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (61 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $k$, let $\\Omega(k)$ be the number of prime factors of $k$ counted with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 20\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}",
+      "id": "counted-positive-integers",
+      "lean_fragment": "let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun (k : ℕ) =>\n      (20 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 20\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{20}\\,?\n$$",
+      "id": "strict-real-bound",
+      "lean_fragment": "x / 20 < (qualifying.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ffb7fb5d7dcca681a0e9e0d2c90578101c62d638",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement filters the positive integers up to the real cutoff for congruence modulo twenty with their own prime-factor totals counted with multiplicity. It compares the resulting count strictly with one twentieth of the cutoff.",
+      "credit": "Zhi-Wei Sun posed this case on page eight of the thirteenth arXiv version of On a Pair of Zeta Functions, dated October twenty, two thousand sixteen, in Conjecture One dot Two.",
+      "motivation": "Sun’s computations led him to ask whether, at every real cutoff of at least sixty-one, the count of qualifying positive integers exceeds one twentieth of the cutoff.",
+      "statement": "Does every real number $x\\ge 61$ satisfy\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 20\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{20}\\,?\n$$",
+      "title": "Sun’s conjecture on the prime-factor congruence count modulo twenty"
+    },
+    "zh": {
+      "contribution": "Lean 在实数截点以内的正整数中，筛出与自身素因子总数模二十同余的数。素因子按重数计。命题要求筛出的个数严格超过原实数截点的二十分之一。",
+      "credit": "孙智伟于二零一六年十月二十日在《一对泽塔函数》预印本第十三版第八页的猜想一点二中提出这一分项。",
+      "motivation": "孙智伟根据计算提出，从六十一开始，在每个实数截点以内，满足条件的正整数个数是否都严格超过该截点的二十分之一。",
+      "statement": "是否对每个实数 $x\\ge 61$ 都有\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 20\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{20}\\,?\n$$",
+      "title": "孙智伟关于模二十下素因子个数同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031844-E416-PrimeFactorCongruenceCountModuloTwenty",
+  "review_scope": {
+    "boundary_cases": "The cutoff sixty-one is admitted. An integer equal to the cutoff is eligible for the filter. At a nonintegral cutoff, the floor affects membership alone, and the bound still uses the real cutoff. The prime-factor total of one is zero.",
+    "correspondence": {
+      "conclusion": "The selected set has natural-number cardinality, which is cast to the reals before comparison. The required strict lower bound is one twentieth of the original real cutoff.",
+      "correspondence": "A positive integer lies at or below an admissible real cutoff exactly when it lies between one and its natural floor. The integer casts implement the divisibility test on the stated signed difference, and the real casts preserve the comparison with the original cutoff.",
+      "definitions": "The paper defines uppercase Omega as the total prime-factor count with multiplicity on page one. The target uses ArithmeticFunction.cardFactors on natural inputs and counts the selected positive integers using a finite set.",
+      "hypotheses": "The real cutoff is universally quantified subject to being at least sixty-one. A positive integer is selected when it is at most the cutoff and twenty divides its difference with its total prime-factor count.",
+      "reviewer": "site-review-acoBWDQpQT8VSuIp_wWwRvNA_i5NFveG4jVsJkaOFQ0",
+      "scope": "This is the complete explicit modulus-twenty instance of Sun’s conjecture, with the original author, inclusive threshold and strict direction. Other moduli and the separate oscillation question are separate source entries.",
+      "source_statement": "Page eight of Sun’s thirteenth arXiv version, Conjecture One dot Two, explicitly lists twenty in the strict lower-bound family and gives sixty-one as its cutoff threshold."
+    },
+    "dependencies": "The statement uses Mathlib for the finite closed interval, natural floor, prime-factor count and ordinary integer divisibility. The declaration defines the proposition without depending on a proof of the conjecture.",
+    "domains": "The cutoff and comparison belong to the reals. The finite set contains natural numbers from one upward. Divisibility and subtraction use the integers.",
+    "nonvacuity": "Sixty-one is an admissible real cutoff. The candidate interval then contains the natural numbers from one through sixty-one, and the strict comparison is a substantive condition on its selected cardinality.",
+    "preparer": "site-publication-ffb7fb5d7dcca681a0e9e0d2c90578101c62d638",
+    "reviewer": "site-review-acoBWDQpQT8VSuIp_wWwRvNA_i5NFveG4jVsJkaOFQ0",
+    "source_sha256": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975",
+    "target_digest": "266efd5b29c40bc7d9558a7078df80fdacb42bf164c2bbba558f6b2859f12351"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two, the strict lower bound for modulus twenty from the threshold of sixty-one.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this case in a conjecture motivated by computations.",
+    "revision": "ffb7fb5d7dcca681a0e9e0d2c90578101c62d638",
+    "sha256": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975"
+  },
+  "source_digest": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975",
+  "sources": {
+    "README.md": {
+      "sha256": "15552e7022da08ffc1f768d4da6d9d945f73a3c1575167fa1aff729fed7b0975"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (61 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun (k : ℕ) =>\n      (20 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)\n    x / 20 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "266efd5b29c40bc7d9558a7078df80fdacb42bf164c2bbba558f6b2859f12351"
+  },
+  "target_id": "proposition"
+}
